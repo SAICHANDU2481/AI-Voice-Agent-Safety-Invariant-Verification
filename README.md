@@ -17,7 +17,22 @@ Production-oriented AI safety observability, hybrid policy enforcement, and dete
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/ADR_AND_THREAT_MODEL.md](docs/ADR_AND_THREAT_MODEL.md) for Mermaid pipeline/sequence diagrams, 100k/day scaling math, ADRs, failure matrix, and threat model.
 
-## Quick Start (< 3 Minutes Local Mode — No Docker Required)
+## One-Command Execution Routine (< 3 Minutes)
+
+**Docker (Production Stack: PostgreSQL 16 + Redis 7 + Celery + FastAPI + React/Nginx):**
+```bash
+make run
+# or: docker compose up --build
+```
+
+**Local Mode (Zero-Dependency Windows/Python/Node — No Docker Required):**
+```powershell
+make local
+# or: powershell -ExecutionPolicy Bypass -File scripts/start_local.ps1
+```
+This initializes SQLite WAL, seeds RBAC (`admin` / `YubiAdmin!2026`, `analyst` / `YubiAnalyst!2026`), evaluates `120` sample calls end-to-end, and launches the API (`http://127.0.0.1:8000`) and React dashboard (`http://localhost:5173`).
+
+## Quick Start (Step-by-Step Local Mode)
 
 ### 1. Backend Setup & Seeded Synthetic Data
 ```powershell
